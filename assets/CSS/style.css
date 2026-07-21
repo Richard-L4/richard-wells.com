@@ -307,6 +307,13 @@
     color: rgba(210,220,245,0.88);
   }
 
+/* Keeps whole-card link transparent to your existing styles */
+.product-card-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
   /* ── SOCIAL FOOTER ── */
   .social-footer {
     width: min(1100px, 92vw);
