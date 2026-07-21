@@ -25,7 +25,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@YOUR_HANDLE">
   <meta name="twitter:title" content="Richard Wells — Builder, Creator &amp; Innovator">
-  <meta name="twitter:description" content="Innovative apps, newsletters, and next-generation AI — built for the real world.">
+  <meta name="twitter:description"
+    content="Innovative apps, newsletters, and next-generation AI — built for the real world.">
   <meta name="twitter:image" content="https://richardwells.com/og-image.jpg">
 
   <!-- Browser chrome colour (Android/PWA) -->
@@ -105,34 +106,43 @@
             <h2>Connect &amp; Collaborate</h2>
             <p class="form-tagline">Have a project, a question, or just a good idea? I'd love to hear from you.</p>
 
-            <div class="form-group">
-              <label for="name">Your Name</label>
-              <input type="text" id="name" name="name" placeholder="Jane Smith" autocomplete="name">
-            </div>
+            <form id="contact-form">
+              <!-- Web3Forms Access Key -->
+              <input type="hidden" name="access_key" value="96e2325e-1899-45ff-b330-1e77b0722c99">
 
-            <div class="form-group">
-              <label for="email">Email Address</label>
-              <input type="email" id="email" name="email" placeholder="jane@example.com" autocomplete="email">
-            </div>
+              <!-- Optional: Prevents spam using a hidden honeypot field -->
+              <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
 
-            <div class="form-group">
-              <label for="reason">Reason for Reaching Out</label>
-              <select id="reason" name="reason">
-                <option value="" disabled selected>Select one…</option>
-                <option value="collaborate">Collaboration opportunity</option>
-                <option value="project">New project enquiry</option>
-                <option value="partnership">Partnership / investment</option>
-                <option value="general">General question</option>
-                <option value="other">Something else</option>
-              </select>
-            </div>
+              <div class="form-group">
+                <label for="name">Your Name</label>
+                <input type="text" id="name" name="name" placeholder="Jane Smith" autocomplete="name" required>
+              </div>
 
-            <div class="form-group">
-              <label for="message">Message</label>
-              <textarea id="message" name="message" placeholder="Tell me what you're thinking…"></textarea>
-            </div>
+              <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" placeholder="jane@example.com" autocomplete="email"
+                  required>
+              </div>
 
-            <button class="btn-send" type="button" onclick="handleSend()">Send Message</button>
+              <div class="form-group">
+                <label for="reason">Reason for Reaching Out</label>
+                <select id="reason" name="reason" required>
+                  <option value="" disabled selected>Select one…</option>
+                  <option value="collaborate">Collaboration opportunity</option>
+                  <option value="project">New project enquiry</option>
+                  <option value="partnership">Partnership / investment</option>
+                  <option value="general">General question</option>
+                  <option value="other">Something else</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="message">Message</label>
+                <textarea id="message" name="message" placeholder="Tell me what you're thinking…" required></textarea>
+              </div>
+
+              <button class="btn-send" type="submit">Send Message</button>
+            </form>
           </div>
 
         </div>

@@ -47,9 +47,9 @@ document.getElementById('year').textContent = new Date().getFullYear();
 
   for (let i = 0; i < NUM_STRANDS; i++) {
     strands.push({
-      hue:    rainbowHues[i % rainbowHues.length],
-      axis:   Math.random() < 0.55 ? 'h' : 'v',
-      pos:    Math.random(),
+      hue:     rainbowHues[i % rainbowHues.length],
+      axis:    Math.random() < 0.55 ? 'h' : 'v',
+      pos:     Math.random(),
       phaseA: Math.random() * Math.PI * 2,
       phaseB: Math.random() * Math.PI * 2,
       freqA:  0.6 + Math.random() * 1.4,
@@ -111,14 +111,43 @@ document.getElementById('year').textContent = new Date().getFullYear();
   frame();
 })();
 
-/* ── Form handler ── */
-function handleSend() {
-  const name    = document.getElementById('name').value.trim();
-  const email   = document.getElementById('email').value.trim();
-  const message = document.getElementById('message').value.trim();
-  if (!name || !email || !message) {
-    alert('Please fill in your name, email, and message before sending.');
-    return;
-  }
-  alert(`Thanks, ${name}! Your message has been received. Richard will be in touch at ${email} soon.`);
-}
+/* ── Web3Forms Submission Handler ── */
+document.addEventListener('DOMContentLoaded', () => {
+  const form = document.getElementById('contact-form');
+  
+  if (!form) return;
+
+  const submitBtn = form.querySelector('button[type="submit"]');
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const formData = new FormData(form);
+    const originalText = submitBtn.textContent;
+
+    // Loading state UI
+    submitBtn.textContent = "Sending...";
+    submitBtn.disabled = true;
+
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        body: formData
+      });
+
+      const data = await response.json();
+
+      if (data.success) {
+        alert("Thanks! Your message has been sent successfully.");
+        form.reset();
+      } else {
+        alert("Error: " + data.message);
+      }
+    } catch (error) {
+      alert("Something went wrong. Please try again later.");
+    } finally {
+      submitBtn.textContent = originalText;
+      submitBtn.disabled = false;
+    }
+  });
+});
