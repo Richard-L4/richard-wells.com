@@ -274,6 +274,12 @@
     gap: 20px;
   }
 
+  @media (min-width: 741px) {
+  .product-card-link:nth-child(4) {
+    grid-column: 2 / 3;
+  }
+}
+
   .product-card {
     background: rgba(22,26,40,0.50);
     backdrop-filter: blur(16px);
